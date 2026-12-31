@@ -1,10 +1,10 @@
 {
   "name": "cams-biometrics-agent",
-  "version": "1.0.1",
-  "description": "View and manage Cams Biometrics devices, device users and attendance from Gemini CLI.",
+  "version": "1.0.2",
+  "description": "Cams Biometric Agent: view and manage biometric devices, attendance, device users and doors from Gemini CLI. By Cams Biometrics.",
   "mcpServers": {
     "cams-biometrics-agent": {
-      "httpUrl": "https://agent.camsbiometrics.com"
+      "httpUrl": "https://agents.camsbiometrics.com"
     }
   }
 }

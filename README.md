@@ -1,4 +1,4 @@
-# Cams Biometrics for Gemini CLI
+# Cams Biometric Agent for Gemini CLI
 
 Connect Gemini CLI to your Cams Biometrics account. Ask Gemini about your
 devices, device users and attendance, and (with write access) make changes,
@@ -9,9 +9,14 @@ It contains no server code.
 
 ## What it can do
 
-- **Read your data:** devices, device users, attendance, device health.
+- **Read your data:** devices and their health, attendance, device users, connectors,
+  support tickets, invoices and renewals.
+- **Troubleshoot:** ask why punches are not arriving from a device.
 - **Make changes** (needs write access): add or copy users, enrol users, open a
-  door, reset a device queue.
+  door, restart a device, raise a support ticket. Opening a door may also need the
+  account owner's approval in Cams.
+
+Orders and renewals create an unpaid proforma invoice; you pay on the Cams website.
 
 ## Prerequisites
 
@@ -29,7 +34,7 @@ gemini extensions install https://github.com/camsbiometrics/cams-biometrics-agen
 
 ## Sign in
 
-The connector is `https://agent.camsbiometrics.com` (use it exactly as shown,
+The connector is `https://agents.camsbiometrics.com` (use it exactly as shown,
 without `/mcp`). After installing, start Gemini CLI and run:
 
 ```
@@ -47,10 +52,20 @@ For setups that cannot open a browser, create a key in the portal under
 the connector by hand instead of using sign-in:
 
 ```
-gemini mcp add --transport http --scope user cams-biometrics-agent https://agent.camsbiometrics.com --header "Authorization: Bearer <your-api-key>"
+gemini mcp add --transport http --scope user cams-biometrics-agent https://agents.camsbiometrics.com --header "Authorization: Bearer <your-api-key>"
 ```
 
 Never commit or share your key. Revoke it in the portal if it leaks.
+
+An API key covers devices, device users and attendance. Terminal
+diagnosis, support tickets, connector
+changes, orders, renewals and the wallet need the browser sign-in. A key also opens
+doors without the owner's approval step, so share it with care.
+
+## Updating from 1.0.1
+
+The server address changed. After `gemini extensions update cams-biometrics-agent`,
+run `/mcp auth cams-biometrics-agent` once to sign in again if Gemini CLI asks.
 
 ## Troubleshooting
 
@@ -63,5 +78,7 @@ Never commit or share your key. Revoke it in the portal if it leaks.
 
 ## Support
 
+- E-mail: support@camsbiometrics.com
+- Documentation: https://agents.camsbiometrics.com/docs
 - WhatsApp support: +91-98409-81006
 - Sales: +91-98409-41006
